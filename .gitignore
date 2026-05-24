@@ -1,0 +1,7 @@
+raw/
+processed/
+curated/
+__pycache__/
+*.pyc
+.venv/
+*.db

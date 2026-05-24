@@ -13,9 +13,10 @@ Airflow DAG: полный цикл обработки данных.
 import sys
 from pathlib import Path
 
+from datetime import datetime, timedelta
+
 from airflow import DAG
-from airflow.operators.python import PythonOperator
-from airflow.utils.dates import days_ago
+from airflow.providers.standard.operators.python import PythonOperator
 
 # Путь к скриптам проекта
 SCRIPTS_DIR = Path(__file__).parent.parent / "scripts"
@@ -84,7 +85,7 @@ default_args = {
     "owner": "data-team",
     "depends_on_past": False,
     "retries": 1,
-    "retry_delay": __import__("datetime").timedelta(minutes=5),
+    "retry_delay": timedelta(minutes=5),
     "email_on_failure": False,
 }
 
@@ -92,8 +93,8 @@ with DAG(
     dag_id="data_pipeline",
     default_args=default_args,
     description="ETL: сбор → очистка → агрегация",
-    schedule_interval="0 6 * * *",   # каждый день в 06:00 UTC
-    start_date=days_ago(1),
+    schedule="0 6 * * *",   # каждый день в 06:00 UTC
+    start_date=datetime(2026, 5, 23),
     catchup=False,
     tags=["etl", "pipeline"],
 ) as dag:
